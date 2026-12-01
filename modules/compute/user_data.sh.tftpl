@@ -34,12 +34,16 @@ plugins=/usr/local/lib/docker/cli-plugins
 mkdir -p "$plugins"
 curl -fsSL --retry 5 --retry-all-errors -o "$plugins/docker-compose" "https://github.com/docker/compose/releases/download/${compose_version}/docker-compose-linux-x86_64"
 curl -fsSL --retry 5 --retry-all-errors -o "$plugins/docker-buildx" "https://github.com/docker/buildx/releases/download/${buildx_version}/buildx-${buildx_version}.linux-amd64"
+sha256sum -c <<SUMS
+${compose_sha256}  $plugins/docker-compose
+${buildx_sha256}  $plugins/docker-buildx
+SUMS
 chmod +x "$plugins/docker-compose" "$plugins/docker-buildx"
 
 python3 -m venv /opt/certbot
-retry /opt/certbot/bin/pip install --upgrade pip certbot
+retry /opt/certbot/bin/pip install --upgrade pip certbot certbot-dns-route53
 ln -sf /opt/certbot/bin/certbot /usr/bin/certbot
-mkdir -p /var/www/certbot /etc/letsencrypt/renewal-hooks/deploy
+mkdir -p /etc/letsencrypt/renewal-hooks/deploy
 
 cat > /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh <<'SH'
 #!/bin/sh
@@ -71,6 +75,7 @@ UNIT
 systemctl daemon-reload
 systemctl enable --now certbot-renew.timer
 
+git config --system --add safe.directory /opt/mpb_ckan
 if [ ! -d /opt/mpb_ckan/.git ]; then
   retry git clone "${ckan_repository}" /opt/mpb_ckan
 fi

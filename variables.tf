@@ -53,6 +53,14 @@ variable "buildx_version" {
   type    = string
   default = "v0.38.1"
 }
+variable "compose_sha256" {
+  type    = string
+  default = "47737f4236e6d3ccea7291995203f8f018058783b4c3a9469119811a0b5db8c0"
+}
+variable "buildx_sha256" {
+  type    = string
+  default = "e25d5cd675092bb5d1d03632fdc46cdf3fede7b514dc5f023a105e00d3ce5ad4"
+}
 variable "ckan_parameters" {
   description = "Valores não secretos do .env de produção do CKAN, gravados em /mpb/ckan/<CHAVE>."
   type        = map(string)
