@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "Região AWS padrão do projeto. Alterações devem ser tratadas como decisão arquitetural."
   type        = string
-  default     = "sa-east-1"
+  default     = "us-east-1"
 }
 variable "environment" {
   type    = string
@@ -65,7 +65,6 @@ variable "ckan_parameters" {
   description = "Valores não secretos do .env de produção do CKAN, gravados em /mpb/ckan/<CHAVE>."
   type        = map(string)
   default = {
-    NGINX_PORT_HOST    = "80"
     NGINX_SSLPORT_HOST = "443"
   }
 }
