@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "SUBSTITUIR_BUCKET_STATE"
+    bucket       = "mpb-terraform-state-prod"
     key          = "mpb-infra/production/terraform.tfstate"
     region       = "sa-east-1"
     encrypt      = true
