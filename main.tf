@@ -29,9 +29,8 @@ module "compute" {
   root_volume_gb        = var.root_volume_gb
   ckan_repository       = var.ckan_repository
   compose_version       = var.compose_version
-  buildx_version        = var.buildx_version
   compose_sha256        = var.compose_sha256
-  buildx_sha256         = var.buildx_sha256
+  certbot_version       = var.certbot_version
 }
 module "ckan_parameters" {
   source = "./modules/parameters"

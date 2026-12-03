@@ -6,9 +6,8 @@ variable "instance_type" { type = string }
 variable "root_volume_gb" { type = number }
 variable "ckan_repository" { type = string }
 variable "compose_version" { type = string }
-variable "buildx_version" { type = string }
 variable "compose_sha256" { type = string }
-variable "buildx_sha256" { type = string }
+variable "certbot_version" { type = string }
 data "aws_ami" "al2023" {
   most_recent = true
   owners      = ["amazon"]
@@ -38,9 +37,8 @@ resource "aws_instance" "ckan" {
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
     ckan_repository = var.ckan_repository
     compose_version = var.compose_version
-    buildx_version  = var.buildx_version
     compose_sha256  = var.compose_sha256
-    buildx_sha256   = var.buildx_sha256
+    certbot_version = var.certbot_version
   })
   tags = { Name = "${var.name_prefix}-ckan", Environment = "production" }
   lifecycle {

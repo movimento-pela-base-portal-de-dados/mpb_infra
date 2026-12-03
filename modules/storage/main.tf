@@ -29,6 +29,14 @@ resource "aws_s3_bucket_lifecycle_configuration" "data" {
       days_after_initiation = 7
     }
   }
+  rule {
+    id     = "remove-expired-delete-markers"
+    status = "Enabled"
+    filter {}
+    expiration {
+      expired_object_delete_marker = true
+    }
+  }
   dynamic "rule" {
     for_each = ["backups/postgresql/", "backups/ckan/"]
     content {
@@ -41,7 +49,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "data" {
         days = var.backup_retention_days
       }
       noncurrent_version_expiration {
-        noncurrent_days = 1
+        noncurrent_days = 7
       }
     }
   }

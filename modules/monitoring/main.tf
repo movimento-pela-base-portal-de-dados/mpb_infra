@@ -47,6 +47,7 @@ resource "aws_cloudwatch_metric_alarm" "memory" {
   statistic           = "Average"
   threshold           = var.usage_alarm_threshold
   alarm_description   = "Memória da EC2 do portal MPB acima do limite"
+  treat_missing_data  = "breaching"
   dimensions          = { InstanceId = var.instance_id }
   tags                = { Name = "${var.name_prefix}-memory" }
 }
@@ -60,6 +61,7 @@ resource "aws_cloudwatch_metric_alarm" "disk" {
   statistic           = "Maximum"
   threshold           = var.usage_alarm_threshold
   alarm_description   = "Disco da EC2 do portal MPB acima do limite"
+  treat_missing_data  = "breaching"
   dimensions          = { InstanceId = var.instance_id, path = "/" }
   tags                = { Name = "${var.name_prefix}-disk" }
 }
