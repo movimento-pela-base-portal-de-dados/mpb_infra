@@ -14,9 +14,9 @@ resource "aws_ssm_parameter" "value" {
   }
 }
 resource "aws_ssm_parameter" "secret" {
-  for_each = var.secret_names
-  name     = "${var.prefix}/${each.key}"
-  type     = "SecureString"
-  value    = "CHANGE_ME"
-  lifecycle { ignore_changes = [value] }
+  for_each         = var.secret_names
+  name             = "${var.prefix}/${each.key}"
+  type             = "SecureString"
+  value_wo         = "CHANGE_ME"
+  value_wo_version = 1
 }

@@ -13,7 +13,6 @@ data_bucket_name = "SUBSTITUIR-mpb-portal-dados"
 ckan_domain = "SUBSTITUIR.exemplo.org"
 
 ckan_parameters = {
-  NGINX_SSLPORT_HOST                 = "443"
   CKAN_SYSADMIN_EMAIL                = "SUBSTITUIR@exemplo.org"
   CKANEXT__MPB__PIPELINE_USER__EMAIL = "SUBSTITUIR@exemplo.org"
 }

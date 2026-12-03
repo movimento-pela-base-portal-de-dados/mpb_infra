@@ -25,9 +25,8 @@ resource "aws_instance" "ckan" {
   iam_instance_profile        = var.instance_profile_name
   associate_public_ip_address = true
   metadata_options {
-    http_endpoint               = "enabled"
-    http_tokens                 = "required"
-    http_put_response_hop_limit = 2
+    http_endpoint = "enabled"
+    http_tokens   = "required"
   }
   root_block_device {
     volume_type           = "gp3"

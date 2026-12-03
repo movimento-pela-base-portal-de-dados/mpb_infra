@@ -37,9 +37,10 @@ module "ckan_parameters" {
   source = "./modules/parameters"
   prefix = "/mpb/ckan"
   values = merge(var.ckan_parameters, {
-    CKAN_DOMAIN     = var.ckan_domain
-    CKAN_SITE_URL   = "https://${var.ckan_domain}"
-    MPB_DATA_BUCKET = module.storage.bucket_name
+    CKAN_DOMAIN        = var.ckan_domain
+    CKAN_SITE_URL      = "https://${var.ckan_domain}"
+    NGINX_SSLPORT_HOST = "443"
+    MPB_DATA_BUCKET    = module.storage.bucket_name
   })
   secret_names = var.ckan_secret_parameters
 }

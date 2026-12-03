@@ -64,9 +64,7 @@ variable "buildx_sha256" {
 variable "ckan_parameters" {
   description = "Valores não secretos do .env de produção do CKAN, gravados em /mpb/ckan/<CHAVE>."
   type        = map(string)
-  default = {
-    NGINX_SSLPORT_HOST = "443"
-  }
+  default     = {}
 }
 variable "ckan_secret_parameters" {
   description = "Chaves secretas do .env de produção do CKAN. O Terraform cria o parâmetro; o valor é gravado pela operação."
