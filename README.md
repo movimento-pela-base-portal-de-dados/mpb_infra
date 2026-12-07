@@ -16,7 +16,7 @@ Infraestrutura como código do Portal de Dados do Movimento pela Base.
 
 ## Região AWS
 
-A V1 utiliza `sa-east-1` (São Paulo) como região padrão. A decisão mantém a residência dos dados do projeto no Brasil como padrão conservador de governança. A LGPD não é documentada aqui como obrigação de hospedagem nacional. Mudanças de região exigem revisão arquitetural.
+A V1 utiliza `us-east-1` (Norte da Virgínia) como região padrão, por custo. O bucket do state continua em `sa-east-1`, onde foi criado. Mudanças de região exigem revisão arquitetural.
 
 A conta é tratada como ambiente novo dentro do escopo disponibilizado ao projeto: a VPC, a subnet pública, o Internet Gateway, a tabela de rotas, o Security Group, a EC2, o EBS, o S3, o IAM e o monitoramento necessários à V1 são declarados por este repositório.
 
