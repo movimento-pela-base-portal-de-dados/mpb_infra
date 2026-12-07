@@ -23,6 +23,9 @@ resource "aws_instance" "ckan" {
   vpc_security_group_ids      = [var.security_group_id]
   iam_instance_profile        = var.instance_profile_name
   associate_public_ip_address = true
+  credit_specification {
+    cpu_credits = "standard"
+  }
   metadata_options {
     http_endpoint = "enabled"
     http_tokens   = "required"
