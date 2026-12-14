@@ -37,20 +37,27 @@ resource "aws_s3_bucket_lifecycle_configuration" "data" {
       expired_object_delete_marker = true
     }
   }
-  dynamic "rule" {
-    for_each = ["backups/postgresql/", "backups/ckan/"]
-    content {
-      id     = "expire-${replace(trimsuffix(rule.value, "/"), "/", "-")}"
-      status = "Enabled"
-      filter {
-        prefix = rule.value
-      }
-      expiration {
-        days = var.backup_retention_days
-      }
-      noncurrent_version_expiration {
-        noncurrent_days = 7
-      }
+  rule {
+    id     = "expire-backups-postgresql"
+    status = "Enabled"
+    filter {
+      prefix = "backups/postgresql/"
+    }
+    expiration {
+      days = var.backup_retention_days
+    }
+    noncurrent_version_expiration {
+      noncurrent_days = 7
+    }
+  }
+  rule {
+    id     = "expire-backups-ckan"
+    status = "Enabled"
+    filter {
+      prefix = "backups/ckan/"
+    }
+    noncurrent_version_expiration {
+      noncurrent_days = var.backup_retention_days
     }
   }
 }
